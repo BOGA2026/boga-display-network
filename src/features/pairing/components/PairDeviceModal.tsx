@@ -123,7 +123,7 @@ export function PairDeviceModal({
                 Vincular pantalla
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground">
-                Abrí la app de Visualia en tu televisor. Vas a ver un código de 6 caracteres en
+                Abre la app de Visualia en tu televisor. Vas a ver un código de 6 dígitos en
                 pantalla. Escribilo acá abajo.
               </DialogDescription>
             </DialogHeader>
@@ -219,7 +219,7 @@ export function PairDeviceModal({
                   <Label className="text-sm font-medium">Sede</Label>
                   <Select value={locationId} onValueChange={setLocationId} disabled={loading}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Elegí la sede" />
+                      <SelectValue placeholder="Elige la sede" />
                     </SelectTrigger>
                     <SelectContent>
                       {locations.map((l) => (
@@ -293,7 +293,7 @@ export function PairDeviceModal({
             <div>
               <h3 className="font-display text-lg font-semibold">¡Pantalla vinculada!</h3>
               <p className="text-sm text-muted-foreground mt-1">
-                Ya podés enviarle contenido desde el panel.
+                Ya puedes enviarle contenido desde el panel.
               </p>
             </div>
             <Button

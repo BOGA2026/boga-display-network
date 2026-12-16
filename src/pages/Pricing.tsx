@@ -105,7 +105,7 @@ const Pricing = () => {
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground md:text-xl">Paga solo por las pantallas que uses. Sin contratos complicados.</p>
           <Button size="lg" className="mt-8 gradient-primary-vibrant cta-pulse btn-glow border-0 px-8 text-lg text-primary-foreground" asChild>
-            <Link to="/registro">Comenzar ahora <ArrowRight className="ml-2 h-5 w-5" /></Link>
+            <Link to="/registro">{PRIMARY_CTA_LABEL} <ArrowRight className="ml-2 h-5 w-5" /></Link>
           </Button>
         </div>
       </section>
@@ -115,7 +115,7 @@ const Pricing = () => {
       {/* Showcase */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-primary">Visualia en acción</p>
+          <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-primary-soft">Visualia en acción</p>
           <h2 className="mb-4 font-display text-3xl font-bold text-foreground md:text-4xl">Tus pantallas, vendiendo por ti</h2>
           <p className="mx-auto mb-10 max-w-xl text-muted-foreground">Menús digitales, promociones y contenido dinámico que captura la atención de tus clientes.</p>
           <div className="grid gap-6 md:grid-cols-2">

@@ -51,7 +51,7 @@ const RealLifeScenario = () => {
           sectionReveal.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        <p className="text-sm font-medium uppercase tracking-widest text-primary mb-3">
+        <p className="text-sm font-medium uppercase tracking-widest text-primary-soft mb-3">
           Escena real
         </p>
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl md:text-5xl max-w-2xl">

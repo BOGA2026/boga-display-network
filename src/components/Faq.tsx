@@ -28,7 +28,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
-    a: "Sí. No hay permanencia ni cláusulas de permanencia. Cancelas desde tu panel cuando quieras y no hay penalización.",
+    a: "Sí. El plan mensual no tiene permanencia: cancelas desde tu panel cuando quieras, sin penalización. El plan anual se paga por adelantado.",
   },
 ];
 
@@ -55,7 +55,7 @@ export function Faq() {
       >
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 text-center">
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
+            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary-soft">
               Preguntas frecuentes
             </p>
             <h2

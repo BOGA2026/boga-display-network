@@ -32,7 +32,7 @@ export const MIN_PRICE_PER_SCREEN =
 export const MAX_PRICE_PER_SCREEN = PRICING_TIERS[0].pricePerScreen;
 
 /* ── Plan anual ───────────────────────────────────────────────────────────
- * Precio de lista (mensual × 12), precio real y los dos meses gratis.
+ * Precio de lista (mensual × 12) y precio real de cada variante.
  * La landing, la página principal y el panel leen de acá: si cambia el
  * precio, cambia en los tres lugares a la vez.
  */
@@ -53,6 +53,11 @@ export const ANNUAL_FREE_MONTHS = Math.round(
   (ANNUAL_LIST_PRICE_PER_SCREEN - ANNUAL_WITHOUT_DEVICE_PER_SCREEN) / MAX_PRICE_PER_SCREEN,
 );
 
+/** Texto único de cada modalidad: ninguna pantalla lo vuelve a redactar. */
+export const MONTHLY_TERMS = "Sin permanencia. Cancela cuando quieras";
+export const ANNUAL_TERMS = "Pago anual por adelantado";
+export const ANNUAL_WITH_DEVICE_BLURB = "Pagas 12 meses y el dispositivo va incluido.";
+
 /** Copia y monto de la variante anual que corresponde al visitante. */
 export function annualVariant(needsDevice: boolean) {
   return needsDevice
@@ -60,7 +65,7 @@ export function annualVariant(needsDevice: boolean) {
         needsDevice: true,
         price: ANNUAL_WITH_DEVICE_PER_SCREEN,
         chip: "Dispositivo incluido",
-        blurb: "Pagas lo mismo que el plan mensual y el dispositivo va incluido.",
+        blurb: ANNUAL_WITH_DEVICE_BLURB,
       }
     : {
         needsDevice: false,
@@ -128,7 +133,7 @@ export function annualVariantFor(monthlyPerScreen: number, needsDevice: boolean)
         needsDevice: true,
         price: monthlyPerScreen * 12,
         chip: "Dispositivo incluido",
-        blurb: "Pagas lo mismo que el plan mensual y el dispositivo va incluido.",
+        blurb: ANNUAL_WITH_DEVICE_BLURB,
       }
     : {
         needsDevice: false,

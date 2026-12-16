@@ -375,7 +375,7 @@ export default function ScreenPreviewFrame({ item }: { item: PreviewItem }) {
             <span>
               Esta pieza es {contentOrientation === "vertical" ? "vertical" : "horizontal"}. En una pantalla{" "}
               {frame} ocupará el {widthPct}% del ancho y quedarán franjas negras a los lados. Se ve mejor en una
-              pantalla montada en {contentOrientation}, o podés crear una versión {frame} en el editor.
+              pantalla montada en {contentOrientation}, o puedes crear una versión {frame} en el editor.
             </span>
           </p>
           <Button

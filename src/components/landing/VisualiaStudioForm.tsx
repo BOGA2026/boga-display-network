@@ -157,7 +157,7 @@ const VisualiaStudioForm = ({
           {/* Studio plan selector */}
           {tier === "studio" && (
             <div className="space-y-4 rounded-lg border border-primary/20 bg-primary/5 p-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary-soft">
                 Detalles Studio
               </p>
 

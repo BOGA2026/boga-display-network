@@ -49,6 +49,8 @@
 
     /* Brand accents */
     --primary: 252 100% 57%;              /* #5227FF electric violet */
+    /* Violeta claro para TEXTO pequeño sobre negro: 8,5:1 (el primario da 3:1). */
+    --primary-soft: 254 72% 78%;          /* #B19EEF */
     --primary-foreground: 0 0% 100%;
     --ring: 252 100% 57%;
 

@@ -615,7 +615,7 @@ const ContentLibrary = () => {
       title: "Contenido agregado",
       description:
         selectedType === "video" && !videoMeta?.durationSeconds
-          ? "No pudimos leer la duración de este video. Podés definirla al agregarlo a una lista."
+          ? "No pudimos leer la duración de este video. Puedes definirla al agregarlo a una lista."
           : undefined,
     });
     setUploadOpen(false);
@@ -1197,7 +1197,7 @@ const Content = () => {
           <div className="mb-6">
             <h1 className="font-display text-2xl font-bold">Plantillas</h1>
             <p className="text-sm text-muted-foreground">
-              Diseños listos de Visualia: elegí uno, cambiá los textos y las fotos de tus productos.
+              Diseños listos de Visualia: elige uno, cambia los textos y las fotos de tus productos.
             </p>
           </div>
           <Suspense fallback={<CardGridSkeleton count={6} columns={3} className="gap-4" />}>

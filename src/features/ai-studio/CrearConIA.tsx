@@ -167,7 +167,7 @@ export function CrearConIA() {
             </div>
             <Progress value={studio.progress} className="h-1.5" />
             <p className="mt-2 text-xs text-muted-foreground">
-              Estamos consultando la IA. Podés cancelar sin costo si tarda demasiado.
+              Estamos consultando la IA. Puedes cancelar sin costo si tarda demasiado.
             </p>
           </div>
         )}

@@ -6,6 +6,7 @@ import PremiumBackground from "@/components/layout/PremiumBackground";
 import { VISUALIA_DEVICE_PRICE_COP, formatCop } from "@/config/devices";
 import {
   EXIT_OFFER,
+  ANNUAL_TERMS,
   IVA_LEGEND,
   MAX_PRICE_PER_SCREEN,
   PRICING_FOOTNOTE,
@@ -176,7 +177,7 @@ export default function Checkout() {
             <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5" /> Pago seguro · Sin permanencia
+            <ShieldCheck className="h-3.5 w-3.5" /> Pago seguro · {plan === "anual" ? ANNUAL_TERMS : "Sin permanencia"}
           </p>
         </div>
 

@@ -50,7 +50,7 @@ const guidedSteps = [
   },
   {
     title: "Conecta tu pantalla",
-    desc: "Visualia mostrará un código de 6 caracteres. Ingrésalo en tu panel: Pantallas → Agregar pantalla.",
+    desc: "Visualia mostrará un código de 6 dígitos. Ingrésalo en tu panel: Pantallas → Agregar pantalla.",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function DescargarApk() {
     <div className="min-h-screen text-foreground">
       <Seo
         title="Instalar Visualia en tu TV | Android TV, Google TV y Fire TV"
-        description="Instalá Visualia en tu Smart TV en menos de 5 minutos. Guía paso a paso, app oficial verificada y soporte humano para dueños de restaurantes."
+        description="Instala Visualia en tu Smart TV en menos de 5 minutos. Guía paso a paso, app oficial verificada y soporte humano para dueños de restaurantes."
         path="/descargar-apk"
       />
 
@@ -79,7 +79,7 @@ export default function DescargarApk() {
             App oficial firmada · v{APK.version}
           </Badge>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-            Instalá Visualia en tu TV
+            Instala Visualia en tu TV
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Convertí cualquier televisor moderno en un menú digital profesional
@@ -122,7 +122,7 @@ export default function DescargarApk() {
             <div className="flex flex-col md:flex-row md:items-center gap-4 justify-between">
               <div>
                 <p className="font-medium mb-1">
-                  Buscá "Visualia" en la Play Store de tu Android TV
+                  Busca "Visualia" en la Play Store de tu Android TV
                 </p>
                 <p className="text-sm text-muted-foreground">
                   La forma más fácil y segura. Actualizaciones automáticas y
@@ -178,7 +178,7 @@ export default function DescargarApk() {
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Siempre entrega la última versión publicada. Para confirmar
-                  cuál está sirviendo, abrí{" "}
+                  cuál está sirviendo, abre{" "}
                   <a href="/tv/version" className="underline">
                     {VERSION_URL_FULL.replace("https://", "")}
                   </a>

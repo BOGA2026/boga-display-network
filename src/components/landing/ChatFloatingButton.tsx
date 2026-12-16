@@ -63,9 +63,12 @@ const ChatFloatingButton = ({ onClick, hasOpened }: ChatFloatingButtonProps) => 
       `}</style>
 
       <div
-        className="fixed bottom-5 right-5 z-[999] sm:bottom-6 sm:right-6"
+        data-testid="chat-floating-button"
+        className="fixed right-5 z-[999] sm:right-6"
         style={{
-          transition: "opacity 300ms ease-out",
+          // Se sube el alto de la barra inferior cuando está visible: nunca la tapa.
+          bottom: "calc(1.25rem + var(--sticky-cta-offset, 0px))",
+          transition: "opacity 300ms ease-out, bottom 300ms ease-out",
           opacity,
         }}
       >

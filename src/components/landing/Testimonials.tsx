@@ -30,7 +30,7 @@ export default function Testimonials() {
   return (
     <section aria-labelledby="operacion-title" className="px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
+        <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary-soft">
           En operación
         </p>
         <h2

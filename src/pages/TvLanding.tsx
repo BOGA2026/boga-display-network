@@ -44,7 +44,7 @@ export default function TvLanding() {
         <p style={{ fontSize: 20, marginTop: 28 }}>
           ¿No empezó la descarga?{" "}
           <a href={APK_URL} style={{ color: "#a855f7" }}>
-            Tocá acá para descargar
+            Toca acá para descargar
           </a>
           .
         </p>

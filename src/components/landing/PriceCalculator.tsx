@@ -69,7 +69,8 @@ export function PriceCalculator() {
           </h2>
           <p className="mt-2 text-muted-foreground">
             {formatCop(MAX_PRICE_PER_SCREEN)} por pantalla al mes. Si pagas el año por
-            adelantado, te salen dos meses gratis y el dispositivo va incluido. IVA incluido.
+            adelantado, el dispositivo va incluido; si tu televisor ya sirve, recibes 3 meses
+            gratis. IVA incluido.
           </p>
           <div className="mt-6">
             <PlanPriceCards />

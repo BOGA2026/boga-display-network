@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import simboloVisualia from "@/assets/simbolo-visualia.webp";
+import simboloVisualia from "@/assets/simbolo-visualia-96.webp";
 import {
   ChevronDown,
   ChevronRight,
@@ -20,33 +20,29 @@ import {
 import { cn } from "@/lib/utils";
 import { prefetchRoute } from "@/lib/prefetch";
 
-const menuItems = [
-  {
-    id: "productos" as const,
-    label: "Productos",
-    children: [
-      { label: "Panel de control", href: "/precios", disabled: false, icon: LayoutDashboard },
-      { label: "Crea tu contenido", href: "/studio", disabled: false, icon: Palette },
-    ],
-  },
-  {
-    id: "soluciones" as const,
-    label: "Soluciones",
-    children: [
-      { label: "Restaurantes", href: "/soluciones/restaurantes", disabled: false, icon: UtensilsCrossed },
-      { label: "Clínicas", href: "#", disabled: true, icon: Stethoscope },
-      { label: "Hoteles", href: "#", disabled: true, icon: Building2 },
-    ],
-  },
-];
+/**
+ * Menú único del sitio: Cómo funciona, Precios, Studio, Instalar app y Entrar.
+ * Sin desplegables: `menuItems` queda vacío y la estructura se conserva por si
+ * vuelven a hacer falta.
+ */
+type MenuItem = {
+  id: "productos" | "soluciones";
+  label: string;
+  children: { label: string; href: string; disabled: boolean; icon: typeof Grid }[];
+};
+const menuItems: MenuItem[] = [];
 
-const directLinks = [
+const directLinks: { label: string; href: string; featured?: boolean }[] = [
+  { label: "Cómo funciona", href: "/#como-funciona" },
   { label: "Precios", href: "/precios" },
-  { label: "Acerca de Visualia", href: "/acerca" },
-  { label: "Vincula tu pantalla", href: "/descargar-apk", featured: true },
+  { label: "Studio", href: "/studio" },
+  { label: "Instalar app", href: "/descargar-apk" },
 ];
 
-type MenuId = (typeof menuItems)[number]["id"];
+/** Los enlaces con ancla usan <a> nativo para que el navegador haga el scroll. */
+const isHashLink = (href: string) => href.includes("#");
+
+type MenuId = MenuItem["id"];
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const SPRING = "cubic-bezier(0.34, 1.36, 0.64, 1)";
@@ -310,15 +306,18 @@ const LandingHeader = () => {
 
             {directLinks.map((link) => {
               const active = isActive(link.href);
+              const hash = isHashLink(link.href);
+              const NavEl: React.ElementType = hash ? "a" : Link;
+              const navTarget = hash ? { href: link.href } : { to: link.href };
               return (
-                <Link
+                <NavEl
                   key={link.label}
-                  to={link.href}
-                  onMouseEnter={(e) => {
-                    prefetchRoute(link.href);
+                  {...navTarget}
+                  onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
+                    if (!hash) prefetchRoute(link.href);
                     handleItemEnter(e.currentTarget);
                   }}
-                  onFocus={() => prefetchRoute(link.href)}
+                  onFocus={() => !hash && prefetchRoute(link.href)}
                   className={cn(
                     pillLink,
                     "gap-1.5",
@@ -360,27 +359,13 @@ const LandingHeader = () => {
                       />
                     </span>
                   )}
-                </Link>
+                </NavEl>
               );
             })}
           </nav>
 
           {/* Right — Actions */}
           <div className="hidden items-center gap-2 lg:flex">
-            <Link
-              to="/descargar-apk"
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.06)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = "";
-              }}
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[14px] font-medium text-white/80 hover:text-white"
-              style={{ transition: `background 200ms ${EASE}, color 200ms ${EASE}` }}
-            >
-              <Download className="h-4 w-4" />
-              Descargar app
-            </Link>
             <GradientCTA to="/login">
               <LogIn className="h-4 w-4" />
               Entrar
@@ -435,9 +420,10 @@ const LandingHeader = () => {
               soluciones: Layers,
             };
             const directIcons: Record<string, typeof Grid> = {
+              "Cómo funciona": Layers,
               "Precios": Tag,
-              "Acerca de Visualia": Info,
-              "Vincula tu pantalla": Monitor,
+              "Studio": Palette,
+              "Instalar app": Download,
             };
             const cardBase =
               "mobile-nav-card flex w-full items-center gap-3 rounded-2xl text-left text-white transition-colors";
@@ -529,10 +515,11 @@ const LandingHeader = () => {
 
                 {directLinks.map((link) => {
                   const Icon = directIcons[link.label] ?? Info;
+                  const MobileEl: React.ElementType = isHashLink(link.href) ? "a" : Link;
                   return (
-                    <Link
+                    <MobileEl
                       key={link.label}
-                      to={link.href}
+                      {...(isHashLink(link.href) ? { href: link.href } : { to: link.href })}
                       onClick={() => setMobileOpen(false)}
                       className={cn(cardBase, "mobile-stagger", mobileOpen && "mobile-stagger-in")}
                       style={{ ...cardStyle, animationDelay: nextDelay() }}
@@ -557,31 +544,12 @@ const LandingHeader = () => {
                         </span>
                       )}
                       <ChevronRight className="h-5 w-5" style={{ color: "rgba(255,255,255,0.4)" }} />
-                    </Link>
+                    </MobileEl>
                   );
                 })}
 
                 {/* Bottom actions — full width */}
                 <div className="mt-auto flex flex-col gap-3 pt-6">
-                  <div
-                    className={cn("mobile-stagger", mobileOpen && "mobile-stagger-in")}
-                    style={{ animationDelay: nextDelay() }}
-                  >
-                    <Link
-                      to="/descargar-apk"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex w-full items-center justify-center gap-2 rounded-full font-semibold text-white"
-                      style={{
-                        height: 52,
-                        fontSize: 16,
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(255,255,255,0.12)",
-                      }}
-                    >
-                      <Download className="h-4 w-4" />
-                      Descargar app
-                    </Link>
-                  </div>
                   <div
                     className={cn("mobile-stagger", mobileOpen && "mobile-stagger-in")}
                     style={{ animationDelay: nextDelay() }}

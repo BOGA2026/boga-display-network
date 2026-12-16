@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Check, X } from "lucide-react";
+import { ChevronRight, Check, Minus } from "lucide-react";
 import { VISUALIA_DEVICE_PRICE_COP, formatCop } from "@/config/devices";
 import {
   ANNUAL_LIST_PRICE_PER_SCREEN,
+  ANNUAL_TERMS,
   IVA_LEGEND,
   MAX_PRICE_PER_SCREEN,
+  MONTHLY_TERMS,
   annualVariant,
   firstYearTotals,
 } from "@/config/pricing";
@@ -19,10 +21,10 @@ interface Props {
 }
 
 /**
- * Dos tarjetas que llevan directo al checkout con el plan elegido: la
- * tarjeta entera es clickeable, sin pasos intermedios. Los montos vienen de
- * src/config/pricing.ts para no divergir entre la landing de campaña, la
- * página principal y el panel.
+ * Los precios, una sola vez: el visitante dice si necesita el dispositivo y
+ * las dos tarjetas (mensual y anual) muestran sólo lo que le aplica. Cada
+ * tarjeta entera lleva al checkout con el plan elegido. Los montos y los
+ * textos vienen de src/config/pricing.ts.
  */
 export function PlanPriceCards({ onChange }: Props) {
   const navigate = useNavigate();
@@ -32,13 +34,12 @@ export function PlanPriceCards({ onChange }: Props) {
   const totals = firstYearTotals(needsDevice, VISUALIA_DEVICE_PRICE_COP);
 
   const annualSavings = ANNUAL_LIST_PRICE_PER_SCREEN - variant.price;
-  const annualPercent = Math.round((annualSavings / ANNUAL_LIST_PRICE_PER_SCREEN) * 100);
 
   const go = (plan: PlanChoice) => {
     setPlanChoice(plan);
     trackConversion("plan_select", { plan });
     onChange?.(plan);
-    navigate(checkoutHref({ plan, monthly: MAX_PRICE_PER_SCREEN }));
+    navigate(checkoutHref({ plan, monthly: MAX_PRICE_PER_SCREEN, needsDevice }));
   };
 
   const cardBase =
@@ -56,23 +57,56 @@ export function PlanPriceCards({ onChange }: Props) {
     },
   });
 
-  const Feature = ({ on, children }: { on: boolean; children: React.ReactNode }) => (
+  const Feature = ({ on = true, children }: { on?: boolean; children: React.ReactNode }) => (
     <li className="flex items-start gap-2 text-sm">
       {on ? (
-        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
       ) : (
-        <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/60" />
+        <Minus className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       )}
-      <span className={on ? "text-foreground" : "text-muted-foreground/70"}>{children}</span>
+      <span className={on ? "text-foreground" : "text-muted-foreground"}>{children}</span>
     </li>
   );
 
   return (
     <div id="planes">
+      {/* Selector único: define qué se muestra en las dos tarjetas. */}
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <span id="device-question" className="text-sm font-medium text-foreground">
+          ¿Necesitas el dispositivo?
+        </span>
+        <div
+          role="radiogroup"
+          aria-labelledby="device-question"
+          className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/60 p-1"
+        >
+          {[
+            { value: true, label: "Sí" },
+            { value: false, label: "No" },
+          ].map((o) => (
+            <button
+              key={o.label}
+              type="button"
+              role="radio"
+              aria-checked={needsDevice === o.value}
+              onClick={() => setNeedsDevice(o.value)}
+              className={`v-focus-ring min-w-[56px] rounded-full px-4 py-2 text-sm font-medium transition ${
+                needsDevice === o.value
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="grid items-stretch gap-4 sm:grid-cols-2">
         {/* Mensual */}
         <div
           {...clickProps("mensual")}
+          data-testid="plan-mensual"
           className={`${cardBase} border-border/70 bg-card/50 hover:-translate-y-1 hover:border-border hover:shadow-[0_16px_40px_-20px_hsl(var(--foreground)/0.35)]`}
         >
           <span className="text-base font-semibold text-foreground">Mensual</span>
@@ -82,17 +116,16 @@ export function PlanPriceCards({ onChange }: Props) {
           <span className="text-sm text-muted-foreground">por pantalla, al mes</span>
           <span className="text-xs text-muted-foreground">{IVA_LEGEND}</span>
 
-          <ul className="mt-4 space-y-2">
-            <Feature on>Sin permanencia</Feature>
-            <Feature on={false}>Dos meses gratis</Feature>
+          <ul className="mb-5 mt-4 space-y-2">
+            <Feature>{MONTHLY_TERMS}</Feature>
             <Feature on={!needsDevice}>
               {needsDevice
-                ? `Dispositivo aparte: ${formatCop(VISUALIA_DEVICE_PRICE_COP)}`
-                : "No necesitas dispositivo"}
+                ? `Dispositivo aparte: ${formatCop(VISUALIA_DEVICE_PRICE_COP)}, una sola vez`
+                : "Usas el televisor que ya tienes"}
             </Feature>
           </ul>
 
-          <span className="mt-auto flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-border pt-0 text-sm font-semibold text-foreground transition group-hover:bg-muted/40">
+          <span className="mt-auto flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold text-foreground transition group-hover:bg-muted/40">
             Elegir mensual
             <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -101,19 +134,13 @@ export function PlanPriceCards({ onChange }: Props) {
         {/* Anual — la recomendada */}
         <div
           {...clickProps("anual")}
+          data-testid="plan-anual"
           className={`${cardBase} border-primary/70 bg-card/80 shadow-[0_0_40px_hsl(var(--accent-glow)/0.25)] hover:-translate-y-1 hover:shadow-[0_0_64px_hsl(var(--accent-glow)/0.45)]`}
         >
           <span className="absolute -top-3 left-5 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary-foreground">
             Más elegido
           </span>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-base font-semibold text-foreground">Anual</span>
-            {annualPercent > 0 && (
-              <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                {annualPercent}% menos
-              </span>
-            )}
-          </div>
+          <span className="text-base font-semibold text-foreground">Anual</span>
           <div className="mt-2 flex flex-wrap items-baseline gap-2">
             <span className="v-numeric text-3xl font-bold text-foreground">
               {formatCop(variant.price)}
@@ -126,14 +153,10 @@ export function PlanPriceCards({ onChange }: Props) {
           </div>
           <span className="text-sm text-muted-foreground">por pantalla, al año</span>
           <span className="text-xs text-muted-foreground">{IVA_LEGEND}</span>
-          <span className="mt-2 inline-flex w-fit rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">
-            {variant.chip}
-          </span>
 
-          <ul className="mt-4 space-y-2">
-            <Feature on>Sin permanencia</Feature>
-            <Feature on={!needsDevice}>Dos meses gratis</Feature>
-            <Feature on={needsDevice}>Dispositivo incluido</Feature>
+          <ul className="mb-5 mt-4 space-y-2">
+            <Feature>{ANNUAL_TERMS}</Feature>
+            <Feature>{needsDevice ? variant.blurb : variant.chip}</Feature>
           </ul>
 
           <div className="mt-auto">
@@ -141,36 +164,16 @@ export function PlanPriceCards({ onChange }: Props) {
               Elegir anual
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
-            {annualSavings > 0 && (
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Ahorras{" "}
-                <span className="v-numeric font-semibold text-foreground">
-                  {formatCop(annualSavings)}
-                </span>{" "}
-                frente al mensual
-              </p>
-            )}
           </div>
         </div>
       </div>
 
-      <p className="mt-3 text-sm text-muted-foreground">
+      <p className="mt-4 text-sm text-muted-foreground">
         Primer año {needsDevice ? "con dispositivo" : "sin dispositivo"}:{" "}
-        <span className="v-numeric text-foreground">{formatCop(totals.mensual)}</span> mensual ·{" "}
+        <span className="v-numeric text-foreground">{formatCop(totals.mensual)}</span> en mensual ·{" "}
         <span className="v-numeric font-semibold text-foreground">{formatCop(totals.anual)}</span>{" "}
-        anual
+        en anual
       </p>
-      <p className="text-xs text-muted-foreground">{IVA_LEGEND}</p>
-
-      <button
-        type="button"
-        onClick={() => setNeedsDevice((v) => !v)}
-        className="mt-2 text-sm text-primary underline underline-offset-4"
-      >
-        {needsDevice
-          ? "¿Tu televisor ya sirve? Ver precio sin dispositivo"
-          : "¿Necesitas el dispositivo? Ver precio con dispositivo"}
-      </button>
 
       <ExitOfferModal sectionId="planes" />
     </div>

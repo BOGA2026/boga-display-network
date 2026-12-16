@@ -53,7 +53,7 @@ const ScrollDepthScene = () => {
         {/* Heading */}
         <div ref={headingParallax.ref} style={headingParallax.style}>
           <SectionReveal>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-3">
+            <p className="text-sm font-medium uppercase tracking-widest text-primary-soft mb-3">
               Así de fácil
             </p>
             <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl md:text-5xl max-w-3xl">

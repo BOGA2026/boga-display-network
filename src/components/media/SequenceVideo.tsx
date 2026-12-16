@@ -78,6 +78,8 @@ export default function SequenceVideo({
       const current = el.getAttribute("data-src");
       if (current === first) return;
       el.setAttribute("data-src", first ?? "");
+      // Cada clip trae su portada WebP: nunca un cuadro negro mientras carga.
+      if (clip.poster) el.poster = clip.poster;
       el.innerHTML = "";
       for (const s of clip.sources) {
         const source = document.createElement("source");
@@ -256,7 +258,7 @@ export default function SequenceVideo({
               className="flex min-h-11 flex-col justify-end gap-2 rounded-lg px-1 pb-1 text-left disabled:cursor-default disabled:opacity-50"
             >
               <span
-                className={`text-sm ${isActive ? "font-semibold text-primary" : "text-muted-foreground"}`}
+                className={`text-sm ${isActive ? "font-semibold text-primary-soft" : "text-muted-foreground"}`}
               >
                 {c.label}
               </span>

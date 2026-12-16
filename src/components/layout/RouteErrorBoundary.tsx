@@ -48,7 +48,7 @@ export class RouteErrorBoundary extends React.Component<Props, State> {
           <p className="text-sm text-muted-foreground">
             {isChunkError
               ? "Recargá la página para cargar la última versión."
-              : "No pudimos mostrar esta sección. Podés intentarlo de nuevo."}
+              : "No pudimos mostrar esta sección. Puedes intentarlo de nuevo."}
           </p>
           <div className="flex gap-2 justify-center pt-1">
             <button

@@ -3,7 +3,7 @@ import { X, Send, Loader2, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import ChatFloatingButton from "./ChatFloatingButton";
 import { z } from "zod";
 import { toast } from "sonner";
-import logoVisualia from "@/assets/simbolo-visualia.webp";
+import logoVisualia from "@/assets/simbolo-visualia-96.webp";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -342,10 +342,11 @@ const ExpertChat = ({ open, onOpenChange }: ExpertChatProps) => {
 
       {/* Chat panel */}
       <div
-        className="fixed bottom-4 right-4 z-[999] flex flex-col overflow-hidden rounded-2xl sm:bottom-6 sm:right-6"
+        className="fixed right-4 z-[999] flex flex-col overflow-hidden rounded-2xl sm:right-6"
         style={{
+          bottom: "calc(1rem + var(--sticky-cta-offset, 0px))",
           width: "min(400px, calc(100vw - 32px))",
-          height: "min(650px, calc(100vh - 100px))",
+          height: "min(650px, calc(100vh - 100px - var(--sticky-cta-offset, 0px)))",
           background: "linear-gradient(180deg, hsl(260 25% 12%) 0%, hsl(260 30% 6%) 100%)",
           border: "1px solid hsl(270 100% 60% / 0.3)",
           boxShadow: "0 0 40px 8px hsl(270 100% 50% / 0.15), 0 25px 50px -12px hsl(0 0% 0% / 0.5)",

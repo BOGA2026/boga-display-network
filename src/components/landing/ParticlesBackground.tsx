@@ -1,11 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Floating particles canvas background (reactbits.dev style).
- * - ~150 dots drifting with organic wave motion + wrap-around.
+ * - ~40 dots drifting with organic wave motion + wrap-around.
  * - Breathing opacity between 0.2 and 0.6.
  * - Cursor within 120px: dots glow emerald, grow, and are gently repelled.
  * - Respects prefers-reduced-motion (paints once, no loop).
+ * - Off on phones and touch devices: no canvas, no animation loop.
  */
 interface Particle {
   x: number;
@@ -19,12 +20,29 @@ interface Particle {
   seed: number;
 }
 
-const COUNT = 150;
+const COUNT = 40;
 const INTERACT_RADIUS = 120;
 const BASE_COLOR = "120, 113, 108"; // stone-500
 const ACCENT_COLOR = "16, 185, 129"; // emerald-500
 
+const MOBILE_QUERY = "(max-width: 767px), (pointer: coarse)";
+
 const ParticlesBackground = () => {
+  const [enabled, setEnabled] = useState(
+    () => typeof window !== "undefined" && !window.matchMedia(MOBILE_QUERY).matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const onChange = () => setEnabled(!mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return enabled ? <ParticlesCanvas /> : null;
+};
+
+const ParticlesCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({

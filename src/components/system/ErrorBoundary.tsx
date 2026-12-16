@@ -57,7 +57,7 @@ export class AppErrorBoundary extends React.Component<Props, State> {
           <p className="text-sm text-muted-foreground">
             {isChunkError
               ? "Recargá la página para cargar la última versión de Visualia."
-              : "Tuvimos un problema mostrando esta pantalla. Podés intentarlo de nuevo."}
+              : "Tuvimos un problema mostrando esta pantalla. Puedes intentarlo de nuevo."}
           </p>
           <div className="flex justify-center gap-2 pt-1">
             <button

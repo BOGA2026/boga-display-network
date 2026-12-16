@@ -18,7 +18,7 @@ export default function HeroProduct() {
       {/* Celular al frente: una cosa controla la otra */}
       <div className="absolute -bottom-1 right-0 w-[34%] max-w-[150px] rounded-[18px] border border-border/70 bg-card p-2 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
         <span className="mx-auto mb-2 block h-1 w-8 rounded-full bg-muted-foreground/40" />
-        <p className="text-[9px] font-semibold uppercase tracking-widest text-primary">Tu panel</p>
+        <p className="text-[9px] font-semibold uppercase tracking-widest text-primary-soft">Tu panel</p>
         <div className="mt-1.5 space-y-1">
           {menu.dishes.map((d, i) => (
             <div

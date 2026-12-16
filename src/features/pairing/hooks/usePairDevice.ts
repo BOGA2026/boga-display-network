@@ -117,7 +117,7 @@ export const pairErrorMessage = (e: PairError | null): string => {
     case "code_expired":
       return "Ese código no es válido. Si pasaron más de 15 minutos, el televisor ya generó uno nuevo — miralo en pantalla e intentá de nuevo.";
     case "code_already_used":
-      return "Ese código ya se usó. Mirá el televisor: ahí aparece el código nuevo.";
+      return "Ese código ya se usó. Mira el televisor: ahí aparece el código nuevo.";
     case "rate_limited":
       return "Demasiados intentos seguidos. Esperá un minuto y volvé a probar con el código que muestra el televisor.";
     case "unauthorized":

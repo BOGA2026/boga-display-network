@@ -11,9 +11,9 @@ export const ORGANIZATION_JSON_LD = {
   url: "https://visualiamedia.com",
   logo: {
     "@type": "ImageObject",
-    url: "https://visualiamedia.com/favicon.png",
-    width: 1080,
-    height: 1080,
+    url: "https://visualiamedia.com/logo-visualia-512.png",
+    width: 512,
+    height: 512,
   },
   image: "https://visualiamedia.com/og-image.png",
   description:

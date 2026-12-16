@@ -87,13 +87,13 @@ export function QRBuilder({ businessId, existing, screens = [], onSaved, onCance
   };
 
   const copyShortUrl = async () => {
-    if (!saved) return toast.info("Guardá primero para obtener el enlace corto.");
+    if (!saved) return toast.info("Guarda primero para obtener el enlace corto.");
     await navigator.clipboard.writeText(shortUrlFor(saved.slug, screenId));
     toast.success("Enlace copiado");
   };
 
   const downloadPng = () => {
-    if (!saved) return toast.info("Guardá primero para descargar el QR.");
+    if (!saved) return toast.info("Guarda primero para descargar el QR.");
     const canvas = canvasRef.current?.querySelector("canvas");
     if (!canvas) return;
     const url = canvas.toDataURL("image/png");
@@ -104,7 +104,7 @@ export function QRBuilder({ businessId, existing, screens = [], onSaved, onCance
   };
 
   const downloadSvg = () => {
-    if (!saved) return toast.info("Guardá primero para descargar el QR.");
+    if (!saved) return toast.info("Guarda primero para descargar el QR.");
     const svg = svgRef.current?.querySelector("svg");
     if (!svg) return;
     const xml = new XMLSerializer().serializeToString(svg);
@@ -143,7 +143,7 @@ export function QRBuilder({ businessId, existing, screens = [], onSaved, onCance
             rows={2}
           />
           <p className="mt-1 text-xs text-muted-foreground">
-            Podés cambiar este destino cuando quieras sin reimprimir el QR — es dinámico.
+            Puedes cambiar este destino cuando quieras sin reimprimir el QR — es dinámico.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export function QRBuilder({ businessId, existing, screens = [], onSaved, onCance
             <Download className="h-3.5 w-3.5" /> SVG
           </Button>
         </div>
-        {!saved && <p className="text-center text-xs text-muted-foreground">Guardá para descargar en alta resolución.</p>}
+        {!saved && <p className="text-center text-xs text-muted-foreground">Guarda para descargar en alta resolución.</p>}
       </div>
     </div>
   );

@@ -1,19 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Info, MessageCircle } from "lucide-react";
+import { CheckCircle2, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SequenceVideo, { type SequenceClip } from "@/components/media/SequenceVideo";
-import { COMPAT_CLIPS } from "@/config/compatibilityMedia";
-import { TV_BRANDS, VISUALIA_DEVICE_PRICE_COP, formatCop } from "@/config/devices";
-import { SUPPORT_WHATSAPP_NUMBER } from "@/config/support";
-import { PlanPriceCards } from "@/components/pricing/PlanPriceCards";
+import { TV_BRANDS } from "@/config/devices";
+import { PRIMARY_CTA_LABEL } from "@/config/pricing";
 import { supabase } from "@/integrations/supabase/client";
 
 type Answer = "compatible" | "necesita" | "preguntar" | null;
-
-const WHATSAPP_URL = `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hola, tengo dudas sobre si mi televisor sirve para Visualia",
-)}`;
 
 function visitorId(): string {
   try {
@@ -43,29 +36,11 @@ async function logBrandCheck(brandId: string, verdict: string) {
   }
 }
 
-/** Secuencia continua: dispositivo → HDMI → código → menú al aire. */
-const SEQUENCE: SequenceClip[] = [
-  { label: "El dispositivo", ...COMPAT_CLIPS.dispositivo },
-  { label: "Conéctalo al HDMI", ...COMPAT_CLIPS.paso1 },
-  { label: "Vincula tu pantalla", ...COMPAT_CLIPS.paso2 },
-  { label: "Ya estás al aire", ...COMPAT_CLIPS.paso3 },
-];
-
-const STEP_TEXTS = [
-  {
-    title: "Conéctalo al HDMI",
-    desc: "Enchufas el aparato en la entrada HDMI del televisor y a la corriente.",
-  },
-  {
-    title: "Vincula tu pantalla",
-    desc: "El televisor muestra un código y lo escribes una sola vez desde tu celular.",
-  },
-  {
-    title: "Listo, ya estás al aire",
-    desc: "Tu menú aparece en pantalla y lo cambias cuando quieras desde el celular.",
-  },
-];
-
+/**
+ * "¿Sirve mi televisor?" — sólo el verificador por marca. Los pasos y el video
+ * del dispositivo viven en "Cómo funciona" y los precios en "Precios": acá no
+ * se repite ninguno de los dos.
+ */
 export default function CompatibilitySection() {
   const [brand, setBrand] = useState<string | null>(null);
   const [answer, setAnswer] = useState<Answer>(null);
@@ -83,17 +58,25 @@ export default function CompatibilitySection() {
   const landingBrands = TV_BRANDS.filter((b) => b.id !== "no_se");
 
   return (
-    <section id="compatibilidad" className="px-4 py-16 md:px-6 md:py-24" aria-labelledby="compatibilidad-title">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-2xl">
-          <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">Antes de empezar</p>
-          <h2 id="compatibilidad-title" className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+    <section
+      id="compatibilidad"
+      className="scroll-mt-20 px-4 py-16 md:px-6 md:py-20"
+      aria-labelledby="compatibilidad-title"
+    >
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 max-w-2xl">
+          <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary-soft">
+            Compatibilidad
+          </p>
+          <h2
+            id="compatibilidad-title"
+            className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+          >
             ¿Sirve mi televisor?
           </h2>
-          <p className="mt-3 text-muted-foreground">Depende de la marca. Averígualo en dos clics.</p>
+          <p className="mt-3 text-muted-foreground">Depende de la marca. Elige la tuya y te decimos.</p>
         </div>
 
-        {/* BLOQUE 1 — Verificador */}
         <div className="bento-card p-5 md:p-7">
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
             {landingBrands.map((b) => {
@@ -117,20 +100,19 @@ export default function CompatibilitySection() {
           </div>
 
           {answer && (
-            <div className="mt-6 animate-fade-in rounded-xl border border-border/50 bg-card/40 p-5">
+            <div className="mt-6 animate-fade-in rounded-xl border border-border/50 bg-card/40 p-5" aria-live="polite">
               {answer === "compatible" && (
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                   <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-400" aria-hidden="true" />
                   <div>
                     <p className="font-display text-lg font-semibold text-foreground">
-                      Tu televisor probablemente ya funciona.
+                      Tu televisor es compatible.
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Solo confirma que en el menú de aplicaciones te aparezca Google Play Store. Si está, no
-                      necesitas comprar nada más.
+                      Instalas la app con Downloader en unos minutos; te guiamos por WhatsApp.
                     </p>
                     <Button asChild className="mt-4">
-                      <Link to="/registro">Empezar ahora</Link>
+                      <Link to="/registro">{PRIMARY_CTA_LABEL}</Link>
                     </Button>
                   </div>
                 </div>
@@ -138,15 +120,16 @@ export default function CompatibilitySection() {
 
               {answer === "necesita" && (
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-                  <Info className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                  <Info className="h-6 w-6 shrink-0 text-primary-soft" aria-hidden="true" />
                   <div>
                     <p className="font-display text-lg font-semibold text-foreground">
-                      Los televisores Samsung y LG no usan Android, así que necesitás un dispositivo adicional.
+                      Los televisores Samsung y LG no usan Android, así que necesitas un dispositivo adicional.
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Nosotros te lo enviamos configurado.{" "}
-                      <a href="#dispositivo" className="text-primary underline underline-offset-4">
-                        Mira cómo es
+                      Es un aparato pequeño que conectas al HDMI. Te lo enviamos con la aplicación
+                      instalada y tu pantalla ya vinculada.{" "}
+                      <a href="#precios" className="text-primary-soft underline underline-offset-4">
+                        Mira cuánto cuesta
                       </a>
                       .
                     </p>
@@ -169,52 +152,6 @@ export default function CompatibilitySection() {
               )}
             </div>
           )}
-        </div>
-
-        {/* BLOQUE 2 — El dispositivo, con la secuencia continua */}
-        <div id="dispositivo" className="mt-12 grid items-start gap-8 md:grid-cols-2">
-          <SequenceVideo clips={SEQUENCE} placeholder="Video del aparatito" />
-          <div>
-            <h3 className="font-display text-2xl font-bold text-foreground">Un aparato pequeño y ya.</h3>
-            <p className="mt-3 text-muted-foreground">
-              Se conecta al HDMI de tu televisor y lo convierte en una pantalla de menú digital. Te lo enviamos
-              con la aplicación instalada y tu pantalla ya vinculada. Solo lo conectás.
-            </p>
-
-            <div className="mt-6">
-              <PlanPriceCards />
-            </div>
-
-          </div>
-        </div>
-
-        {/* BLOQUE 3 — Cómo funciona */}
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {STEP_TEXTS.map((s, i) => (
-            <div key={s.title} className="rounded-2xl border border-border/40 bg-card/30 p-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Paso {i + 1}
-              </span>
-              <h4 className="mt-2 text-base font-semibold text-foreground">{s.title}</h4>
-              <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Cierre */}
-        <div className="mt-12 flex flex-col items-center gap-3">
-          <Button asChild size="lg" className="px-8">
-            <Link to="/registro">Empezar ahora</Link>
-          </Button>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Hablar con alguien por WhatsApp
-          </a>
         </div>
       </div>
     </section>

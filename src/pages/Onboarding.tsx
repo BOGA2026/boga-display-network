@@ -112,8 +112,8 @@ export default function Onboarding() {
           Configurá tu negocio
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Falta un paso para entrar al panel: contanos cómo se llama tu negocio y en qué
-          ciudad está. Podés cambiarlo después.
+          Falta un paso para entrar al panel: cuéntanos cómo se llama tu negocio y en qué
+          ciudad está. Puedes cambiarlo después.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">

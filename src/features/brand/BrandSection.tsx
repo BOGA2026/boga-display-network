@@ -240,7 +240,7 @@ export default function BrandSection() {
       if (input) input.value = "";
     });
     guardar({ ...DEFAULT_BRAND });
-    toast({ title: "Tablero reiniciado", description: "Podés subir otro logo y empezar de nuevo." });
+    toast({ title: "Tablero reiniciado", description: "Puedes subir otro logo y empezar de nuevo." });
   }, [guardar, toast]);
 
 
@@ -298,7 +298,7 @@ export default function BrandSection() {
         <EmptyState
           icon={<Sparkles className="h-9 w-9" />}
           title="Definí tu marca una sola vez"
-          description="Subí tu logo y elegí tus colores. Esta base gráfica se usa automáticamente en el generador con IA, el editor y cada menú nuevo que crees."
+          description="Sube tu logo y elige tus colores. Esta base gráfica se usa automáticamente en el generador con IA, el editor y cada menú nuevo que crees."
           action={
             <Button
               size="lg"
@@ -369,7 +369,7 @@ export default function BrandSection() {
               Object.values(inputs.current).forEach((input) => {
                 if (input) input.value = "";
               });
-              toast({ title: "Subida cancelada", description: "Podés elegir el logo nuevamente." });
+              toast({ title: "Subida cancelada", description: "Puedes elegir el logo nuevamente." });
             }}
           >
             Cancelar

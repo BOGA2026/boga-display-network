@@ -106,7 +106,7 @@ export default function AdminTemplates() {
         <EmptyState
           icon={<LayoutTemplate />}
           title="Todavía no hay plantillas"
-          description="Subí un fondo y marcá encima qué puede cambiar el cliente."
+          description="Sube un fondo y marca encima qué puede cambiar el cliente."
         />
       ) : (
         <div className="v-media-grid">

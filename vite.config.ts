@@ -80,7 +80,8 @@ export default defineConfig(({ mode }) => ({
     target: "es2020",
     minify: "terser",
     cssCodeSplit: true,
-    sourcemap: "hidden",
+    // Nunca se generan sourcemaps en producción: el código fuente no se publica.
+    sourcemap: false,
     chunkSizeWarningLimit: 900,
     terserOptions: {
       compress: {

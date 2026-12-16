@@ -223,7 +223,7 @@ const Player = () => {
   const handleSubmitCode = async () => {
     const code = normalizeDeviceCode(codeInput);
     if (code.length !== 6) {
-      setInputError("El código debe tener 6 caracteres");
+      setInputError("El código debe tener 6 dígitos");
       return;
     }
     setInputError("");

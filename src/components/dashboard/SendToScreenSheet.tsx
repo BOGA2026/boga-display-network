@@ -94,7 +94,7 @@ export function SendToScreenSheet({
           <SheetDescription>
             {contentLabel
               ? `Programá "${contentLabel}" en una de tus pantallas.`
-              : "Elegí la pantalla y la fecha para programar este contenido."}
+              : "Elige la pantalla y la fecha para programar este contenido."}
           </SheetDescription>
         </SheetHeader>
 

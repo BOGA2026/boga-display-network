@@ -326,7 +326,7 @@ export const COPY = {
     faq: [
       {
         q: "¿Cómo conecto una pantalla?",
-        a: "Instala la app de Visualia en tu TV, ábrela y aparecerá un código de 6 caracteres. Ve a Pantallas, haz clic en Conectar pantalla y escribe ese código.",
+        a: "Instala la app de Visualia en tu TV, ábrela y aparecerá un código de 6 dígitos. Ve a Pantallas, haz clic en Conectar pantalla y escribe ese código.",
       },
       {
         q: "¿Por qué mi pantalla aparece sin conexión?",

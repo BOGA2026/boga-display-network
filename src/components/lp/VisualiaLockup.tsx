@@ -1,4 +1,4 @@
-import simboloVisualia from "@/assets/simbolo-visualia.webp";
+import simboloVisualia from "@/assets/simbolo-visualia-96.webp";
 
 interface Props {
   /** Alto del símbolo en px. El wordmark escala con él. */

@@ -184,7 +184,7 @@ export default function QRCodes() {
           <SheetHeader>
             <SheetTitle>Nuevo código QR</SheetTitle>
             <SheetDescription>
-              Guardá el QR una sola vez. Podés cambiar el destino más adelante sin reimprimirlo.
+              Guarda el QR una sola vez. Puedes cambiar el destino más adelante sin reimprimirlo.
             </SheetDescription>
           </SheetHeader>
           <div className="mt-6">

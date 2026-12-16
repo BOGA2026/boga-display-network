@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { CheckCircle2 } from "lucide-react";
-import simboloVisualia from "@/assets/simbolo-visualia.webp";
+import simboloVisualia from "@/assets/simbolo-visualia-96.webp";
 import { SUPPORT_WHATSAPP_URL } from "@/config/support";
 import { trackConversion } from "@/lib/attribution";
 

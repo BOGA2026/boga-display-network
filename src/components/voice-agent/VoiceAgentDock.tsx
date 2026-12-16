@@ -139,7 +139,7 @@ export const VoiceAgentDock = () => {
             {messages.length === 0 && pendingActions.length === 0 && (
               <div className="text-center py-8 px-4">
                 <div className="text-xs text-muted-foreground mb-3">
-                  Mantené el micrófono presionado y hablá. Probá:
+                  Mantén el micrófono presionado y habla. Prueba:
                 </div>
                 <div className="space-y-1.5 text-xs">
                   {[
@@ -260,7 +260,7 @@ export const VoiceAgentDock = () => {
               {isRecording ? (
                 <><MicOff className="h-5 w-5" /> Soltá para enviar</>
               ) : (
-                <><Mic className="h-5 w-5" /> Mantené presionado para hablar</>
+                <><Mic className="h-5 w-5" /> Mantén presionado para hablar</>
               )}
             </button>
             {!businessId && (

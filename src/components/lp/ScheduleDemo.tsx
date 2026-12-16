@@ -39,7 +39,7 @@ export default function ScheduleDemo({
         {/* Celular: el panel que manda sobre la pantalla */}
         <div className="mx-auto w-full max-w-[220px] rounded-[22px] border border-border/70 bg-card/70 p-3 shadow-[0_20px_50px_-30px_hsl(var(--foreground)/0.5)]">
           <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-muted-foreground/40" />
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary-soft">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             Horario
           </p>

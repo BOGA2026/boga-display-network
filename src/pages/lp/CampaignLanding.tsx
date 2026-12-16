@@ -231,7 +231,7 @@ export default function CampaignLanding() {
                     className={s.brighten ? "[&>video]:brightness-[1.35] [&>video]:contrast-[1.08]" : ""}
                   />
                 </div>
-                <span className="mt-3 block text-xs font-semibold uppercase tracking-widest text-primary">
+                <span className="mt-3 block text-xs font-semibold uppercase tracking-widest text-primary-soft">
                   Paso {i + 1}
                 </span>
                 <h3 className="mt-1 text-base font-semibold text-foreground">{s.title}</h3>
@@ -263,7 +263,7 @@ export default function CampaignLanding() {
           reales, cada uno con su demostración. */}
       <section className="py-10">
         <div className={SHELL}>
-          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary-soft">
             <Clock className="h-4 w-4" aria-hidden="true" />
             Cambia sola según la hora
           </span>
@@ -279,7 +279,7 @@ export default function CampaignLanding() {
 
       <section className="py-10">
         <div className={SHELL}>
-          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary-soft">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             Menús hechos con inteligencia artificial
           </span>
@@ -309,7 +309,7 @@ export default function CampaignLanding() {
 
           <hr className="my-7 border-border/60" />
 
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-primary-soft">
             Cómo prefieres pagarlo
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">

@@ -1706,7 +1706,7 @@ export default function EditorPage() {
                           />
                           {l.maxChars && l.textStyle.content.length > l.maxChars && (
                             <p className="text-[11px] text-amber-400">
-                              Va largo para este espacio: probá con {l.maxChars} caracteres o menos.
+                              Va largo para este espacio: prueba con {l.maxChars} caracteres o menos.
                             </p>
                           )}
                           {l.baseFontSize && l.textStyle.fontSize <= Math.round(l.baseFontSize * 0.7) && (
@@ -1728,8 +1728,8 @@ export default function EditorPage() {
                           />
                           <p className="text-[11px] text-muted-foreground">
                             {l.expects === "recorte"
-                              ? "Subí el producto sin fondo (PNG): se muestra completo."
-                              : "Subí una foto: se recorta para llenar el espacio."}
+                              ? "Sube el producto sin fondo (PNG): se muestra completo."
+                              : "Sube una foto: se recorta para llenar el espacio."}
                           </p>
                         </div>
                       )}

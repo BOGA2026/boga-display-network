@@ -1,125 +1,71 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate } from "react-router-dom";
+import { ArrowRight, Instagram, Linkedin } from "lucide-react";
 import Seo from "@/components/Seo";
 import { prefetchPublicRoutes } from "@/lib/prefetch";
 import { attemptAutoplay } from "@/lib/autoplay";
-import LazyVideo from "@/components/landing/LazyVideo";
-import InitialsAvatar from "@/components/ui/InitialsAvatar";
-
-import heroVideo from "@/assets/hero-video.mp4";
-import heroVideoWebm from "@/assets/hero-video.webm";
-import heroPresenterMp4 from "@/assets/hero-presenter.mp4.asset.json";
-import heroPresenterWebm from "@/assets/hero-presenter.webm.asset.json";
-import benefitsVideo from "@/assets/benefits-video.mp4";
-import benefitsPresenterWebm from "@/assets/benefits-presenter.webm.asset.json";
-import albertPresenter2Mp4 from "@/assets/albert-presenter-2.mp4";
-import albertPresenter2Webm from "@/assets/albert-presenter-2.webm";
-import { Link, useSearchParams, Navigate } from "react-router-dom";
-import logoVisualia from "@/assets/logo-visualia.webp";
-import { Button } from "@/components/ui/button";
+import logoVisualia from "@/assets/logo-visualia-96.webp";
 import LandingHeader from "@/components/landing/LandingHeader";
 import StickyCtaBar from "@/components/landing/StickyCtaBar";
-import IntroSplash, { hasSeenIntro } from "@/components/landing/IntroSplash";
-import DemoRequestDialog from "@/components/landing/DemoRequestDialog";
-import WorkflowDemoModal from "@/components/landing/WorkflowDemoModal";
 import ExpertChat from "@/components/landing/ExpertChat";
+import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import PremiumBackground from "@/components/layout/PremiumBackground";
-
 import ClientScreensShowcase from "@/components/landing/ClientScreensShowcase";
 import CompatibilitySection from "@/components/landing/CompatibilitySection";
-
-import Testimonials from "@/components/landing/Testimonials";
-import {
-  ArrowRight,
-  Star,
-  Instagram,
-  Linkedin,
-  Volume2,
-  VolumeX,
-  Check,
-  Play,
-  RefreshCw,
-  Clock,
-  Building2,
-} from "lucide-react";
-import { Faq } from "@/components/Faq";
-import muestraPlatos from "@/assets/muestra-platos.mp4";
 import PricingSection from "@/components/landing/PricingSection";
+import SequenceVideo, { type SequenceClip } from "@/components/media/SequenceVideo";
+import { Faq } from "@/components/Faq";
+import { CLIENT_SCREENS } from "@/config/clientScreens";
+import { COMPAT_CLIPS } from "@/config/compatibilityMedia";
 import { PRIMARY_CTA_LABEL } from "@/config/pricing";
+import { SALES_WHATSAPP_URL } from "@/config/support";
 
-import muestraPlatosWebm from "@/assets/muestra-platos.webm";
-import destacaPromociones from "@/assets/destaca-promociones.mp4";
-import destacaPromocionesWebm from "@/assets/destaca-promociones.webm";
-import vendeMasRapido from "@/assets/vende-mas-rapido.mp4";
-import vendeMasRapidoWebm from "@/assets/vende-mas-rapido.webm";
+/*
+ * La página principal tiene SEIS secciones y ninguna se repite:
+ *   1. Hero (con una pantalla real de un cliente)
+ *   2. Clientes
+ *   3. Cómo funciona (tres pasos)
+ *   4. Compatibilidad
+ *   5. Precios (el único lugar con montos)
+ *   6. Preguntas frecuentes + contacto
+ * Un solo botón principal ("Crea tu cuenta") y WhatsApp como secundario.
+ */
 
-
-
-// ---------- Content ----------
-const benefits = [
-  {
-    icon: RefreshCw,
-    title: "Actualiza precios en segundos, no en semanas",
-    desc: "Cambia menús, combos y promos desde el celular. Tus pantallas se actualizan al instante.",
-    media: muestraPlatos,
-    mediaWebm: muestraPlatosWebm,
-  },
-  {
-    icon: Clock,
-    title: "Programa promos por hora del día",
-    desc: "Desayuno, almuerzo, happy hour y cena. Cada pantalla muestra lo correcto en cada momento.",
-    media: destacaPromociones,
-    mediaWebm: destacaPromocionesWebm,
-  },
-  {
-    icon: Building2,
-    title: "Controla todas tus sedes desde un panel",
-    desc: "Una cuenta, todas tus tiendas. Envía contenido a una pantalla o a todas con un clic.",
-    media: vendeMasRapido,
-    mediaWebm: vendeMasRapidoWebm,
-  },
-];
+const SUBHEAD =
+  "Cambia precios y promociones desde tu celular y se actualizan al instante en todas las pantallas de tu restaurante. Sin diseñador, sin técnico, sin imprimir cartas nunca más.";
 
 const steps = [
   {
     num: "01",
     title: "Conecta tu pantalla",
-    desc: "Enchufa cualquier TV con Android TV o Fire TV. Si tu TV no es \"smart\", usa un TV Box Android (un aparato pequeño de ~$150.000 COP que convierte cualquier TV en Smart TV — te decimos cuál comprar). Ingresa un código de 6 dígitos y listo.",
+    desc: "Instala la app en tu televisor o conecta el dispositivo al HDMI. La pantalla muestra un código de 6 dígitos: lo escribes una sola vez desde tu celular.",
   },
   {
     num: "02",
     title: "Sube tu contenido",
-    desc: "Fotos, videos, menús y promos. Desde tu celular o computador.",
+    desc: "Fotos, videos, menús y promociones, desde tu celular o computador.",
   },
   {
     num: "03",
     title: "Vende más",
-    desc: "Programa qué mostrar y a qué hora. Tus clientes deciden más rápido.",
+    desc: "Programa qué mostrar y a qué hora. Tu menú cambia solo y tus clientes deciden más rápido.",
   },
 ];
 
-// Las tarjetas de precio viven en src/components/landing/PricingSection.tsx
-
-const testimonials = [
-  {
-    name: "Alba Sabogal",
-    role: "Gerente de Operaciones",
-    business: "El Carnal",
-    quote:
-      "Cambiamos promociones y combos del día en minutos. Impactó directo en la rotación y en las ventas del punto.",
-  },
-  {
-    name: "Diana Duarte",
-    role: "Gerente de Mercadeo",
-    business: "Mochisand",
-    quote:
-      "Estandarizamos la comunicación en todos los puntos. Los lanzamientos ahora tienen mucha más visibilidad.",
-  },
+/** Secuencia continua: dispositivo → HDMI → código → menú al aire. */
+const SEQUENCE: SequenceClip[] = [
+  { label: "El dispositivo", ...COMPAT_CLIPS.dispositivo },
+  { label: "Conéctalo al HDMI", ...COMPAT_CLIPS.paso1 },
+  { label: "Vincula tu pantalla", ...COMPAT_CLIPS.paso2 },
+  { label: "Ya estás al aire", ...COMPAT_CLIPS.paso3 },
 ];
 
-const HEADLINE = "Tu menú en pantalla, siempre actualizado y vendiendo más";
-const SUBHEAD =
-  "Cambia precios y promociones desde tu celular y se actualizan al instante en todas las pantallas de tu restaurante. Sin diseñador, sin técnico, sin imprimir cartas nunca más.";
+const HERO_SCREEN = CLIENT_SCREENS[0];
 
+const primaryCta =
+  "group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#5227FF] px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:shadow-[0_0_40px_rgba(82,39,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B19EEF]";
+const secondaryCta =
+  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent px-8 py-3.5 text-base font-medium text-white transition-all duration-300 hover:border-white/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40";
 
 // ---------- Fire TV redirect ----------
 const isFireTvBrowser = () => {
@@ -128,56 +74,18 @@ const isFireTvBrowser = () => {
   return /AFT|Silk|Fire TV|AmazonWebAppPlatform/i.test(ua);
 };
 
-const Landing = () => {
-  if (isFireTvBrowser()) return <Navigate to="/tv" replace />;
+const Landing = () => (isFireTvBrowser() ? <Navigate to="/tv" replace /> : <LandingPage />);
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [workflowOpen, setWorkflowOpen] = useState(false);
+const LandingPage = () => {
   const [chatOpen, setChatOpen] = useState(false);
-  // Persisted audio prefs
-  const savedVolume = (() => {
-    const v = parseFloat(localStorage.getItem("visualia_hero_volume") || "");
-    return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.8;
-  })();
-  const savedMuted = localStorage.getItem("visualia_hero_muted");
-  const initialMuted = savedMuted === null ? true : savedMuted === "true";
-
-  const [muted, setMuted] = useState(initialMuted);
-  const [volume, setVolume] = useState(savedVolume);
-  const [showSoundPrompt, setShowSoundPrompt] = useState(initialMuted);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [activeHeroVideo, setActiveHeroVideo] = useState<"presenter" | "product">("presenter");
-  const presenterRef = useRef<HTMLVideoElement>(null);
-  const heroRef = useRef<HTMLVideoElement>(null);
-  const benefitsVideoRef = useRef<HTMLVideoElement>(null);
-  const [benefitsMuted, setBenefitsMuted] = useState(true);
-  const presenter2Ref = useRef<HTMLVideoElement>(null);
-  const [presenter2Muted, setPresenter2Muted] = useState(true);
-
-
-  useEffect(() => {
-    const vid = presenterRef.current;
-    if (!vid) return;
-    vid.muted = true; // must start muted for autoplay
-    vid.volume = volume;
-    vid.playsInline = true;
-    // Handles blocked autoplay: mutes if needed and retries on first gesture.
-    return attemptAutoplay(vid);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
 
   // Warm up likely-next public route chunks during idle time.
   useEffect(() => {
-    prefetchPublicRoutes([
-      "/precios",
-      "/soluciones/restaurantes",
-      "/acerca",
-      "/descargar-apk",
-    ]);
+    prefetchPublicRoutes(["/precios", "/studio", "/descargar-apk"]);
   }, []);
 
-  // Reveal bento / steps / pricing cards as they enter the viewport.
+  // Reveal de las tarjetas al entrar al viewport.
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const elements = document.querySelectorAll(".reveal-on-scroll");
@@ -191,100 +99,11 @@ const Landing = () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-
-  const persistMuted = (m: boolean) => localStorage.setItem("visualia_hero_muted", String(m));
-  const persistVolume = (v: number) => localStorage.setItem("visualia_hero_volume", String(v));
-
-  const activateSound = useCallback(() => {
-    const vid = activeHeroVideo === "presenter" ? presenterRef.current : heroRef.current;
-    if (vid) {
-      vid.muted = false;
-      vid.volume = volume || 0.8;
-      // User gesture: if the browser still blocks it, fall back to muted playback.
-      attemptAutoplay(vid, {
-        onPlaying: ({ muted: fellBackToMuted }) => {
-          if (fellBackToMuted) setMuted(true);
-        },
-      });
-    }
-    setMuted(false);
-    setShowSoundPrompt(false);
-    persistMuted(false);
-  }, [activeHeroVideo, volume]);
-
-  const toggleMute = useCallback(() => {
-    setMuted((m) => {
-      const next = !m;
-      if (presenterRef.current) presenterRef.current.muted = next;
-      if (heroRef.current) heroRef.current.muted = next;
-      persistMuted(next);
-      return next;
-    });
-  }, []);
-
-  const handleVolumeChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const v = parseFloat(e.target.value);
-    setVolume(v);
-    persistVolume(v);
-    const vid = heroRef.current;
-    const presenter = presenterRef.current;
-    [vid, presenter].forEach((video) => {
-      if (video) {
-        video.volume = v;
-        if (v > 0 && video.muted) video.muted = false;
-      }
-    });
-    if (v > 0 && muted) {
-        setMuted(false);
-        persistMuted(false);
-    }
-  }, [muted]);
-
-  const showProductVideo = useCallback(() => {
-    setActiveHeroVideo("product");
-    const video = heroRef.current;
-    if (video) {
-      video.currentTime = 0;
-      video.muted = muted;
-      video.volume = volume;
-      attemptAutoplay(video, {
-        onPlaying: ({ muted: fellBackToMuted }) => {
-          if (fellBackToMuted) setMuted(true);
-        },
-      });
-    }
-  }, [muted, volume]);
-
-  const showPresenterVideo = useCallback(() => {
-    setActiveHeroVideo("presenter");
-    const video = presenterRef.current;
-    if (video) {
-      video.currentTime = 0;
-      video.muted = muted;
-      video.volume = volume;
-      attemptAutoplay(video, {
-        onPlaying: ({ muted: fellBackToMuted }) => {
-          if (fellBackToMuted) setMuted(true);
-        },
-      });
-    }
-  }, [muted, volume]);
-
-  const forceIntro = searchParams.get("intro") === "reset";
-  const [showIntro, setShowIntro] = useState(() => forceIntro || !hasSeenIntro());
-  const handleIntroComplete = useCallback(() => {
-    setShowIntro(false);
-    if (forceIntro) {
-      searchParams.delete("intro");
-      setSearchParams(searchParams, { replace: true });
-    }
-  }, [forceIntro, searchParams, setSearchParams]);
 
   return (
     <PremiumBackground className="public-shell">
@@ -293,273 +112,99 @@ const Landing = () => {
         description="Menús digitales y cartelería inteligente para restaurantes y negocios físicos en Colombia. Actualiza precios y promociones en segundos desde el celular."
         path="/"
       />
-      {showIntro && <IntroSplash onComplete={handleIntroComplete} />}
       <LandingHeader />
 
-
       {/* 1. HERO */}
-      <section className="relative overflow-x-clip overflow-y-visible px-4 pb-10 pt-24 md:px-6 md:pt-28" aria-labelledby="hero-title">
+      <section
+        className="relative overflow-x-clip overflow-y-visible px-4 pb-10 pt-24 md:px-6 md:pt-28"
+        aria-labelledby="hero-title"
+      >
         <div className="section-glow" aria-hidden="true" />
-        {/* Aurora background */}
         <div className="hero-aurora" aria-hidden="true">
           <div className="hero-aurora-3" />
         </div>
 
-
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <h1
             id="hero-title"
-            className="hero-rise hero-rise-1 mt-4 font-display font-bold leading-[1.05] tracking-[-0.02em] text-white text-[44px] sm:text-6xl md:text-7xl lg:text-[80px]"
+            className="hero-rise hero-rise-1 mt-4 font-display text-[40px] font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-6xl md:text-7xl"
           >
             Menús digitales para restaurantes:{" "}
             <span className="bg-gradient-to-r from-[#5227FF] to-[#B19EEF] bg-clip-text text-transparent">
               pantallas que venden
             </span>
           </h1>
-          <p className="hero-rise hero-rise-2 mx-auto mt-6 max-w-2xl text-base sm:text-lg" style={{ color: "rgba(255,255,255,0.6)" }}>
+          <p className="hero-rise hero-rise-2 mx-auto mt-6 max-w-2xl text-base text-white/75 sm:text-lg">
             {SUBHEAD}
           </p>
 
-          <div className="hero-rise hero-rise-3 mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link
-              to="/registro"
-              data-analytics="cta_hero_registro"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#5227FF] px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:bg-[#5227FF] hover:shadow-[0_0_40px_rgba(82,39,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B19EEF]"
-            >
+          <div className="hero-rise hero-rise-3 mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <Link to="/registro" data-analytics="cta_hero_registro" className={primaryCta}>
               {PRIMARY_CTA_LABEL}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <button
-              type="button"
-              onClick={() => setWorkflowOpen(true)}
-              data-analytics="cta_hero_demo"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-8 py-3.5 text-base font-medium text-white transition-all duration-300 hover:border-white/30 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+            <a
+              href={SALES_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics="cta_hero_whatsapp"
+              className={secondaryCta}
             >
-              <Play className="h-4 w-4" /> Ver demo
-            </button>
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp
+            </a>
           </div>
-          <p className="hero-rise hero-rise-4 mt-4 text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
-            Cancela cuando quieras
-          </p>
 
-          {/* Product mockup: hero video */}
+          {/* Pantalla real de un cliente: el ÚNICO video que se carga al entrar. */}
           <div
-            id="demo"
-            className="mx-auto mt-10 w-full overflow-hidden rounded-2xl relative scroll-mt-24"
+            className="relative mx-auto mt-10 w-full overflow-hidden rounded-2xl"
             style={{
+              aspectRatio: "16 / 9",
               boxShadow:
                 "0 30px 80px -20px rgba(0,0,0,0.35), 0 12px 40px -12px rgba(82,39,255,0.28), inset 0 0 0 1px rgba(255,255,255,0.06)",
             }}
           >
-
-            {videoFailed && (
-              <img src={logoVisualia} alt="Visualia" className="w-full h-auto block" />
-            )}
             <video
-              ref={presenterRef}
+              ref={heroVideoRef}
+              data-testid="hero-video"
               autoPlay
               muted
-              playsInline
-              preload="auto"
-              width={854}
-              height={480}
-              aria-label="Presentación de Visualia"
-              onEnded={showProductVideo}
-              onError={() => setVideoFailed(true)}
-              onCanPlay={(event) => {
-                setVideoFailed(false);
-                if (activeHeroVideo === "presenter") attemptAutoplay(event.currentTarget);
-              }}
-              className="w-full h-auto block transition-opacity duration-700"
-              style={{
-                display: videoFailed ? "none" : "block",
-                opacity: activeHeroVideo === "presenter" ? 1 : 0,
-                position: activeHeroVideo === "presenter" ? "relative" : "absolute",
-                inset: 0,
-                zIndex: activeHeroVideo === "presenter" ? 2 : 1,
-              }}
-            >
-              <source src={heroPresenterMp4.url} type="video/mp4" />
-              <source src={heroPresenterWebm.url} type="video/webm" />
-            </video>
-            <video
-              ref={heroRef}
-              muted
-              playsInline
-              // @ts-ignore
-              webkit-playsinline="true"
-              preload="auto"
-              width={854}
-              height={480}
-              aria-label="Demostración de Visualia en una pantalla de menú digital"
-              onEnded={showPresenterVideo}
-              onError={() => setVideoFailed(true)}
-              onCanPlay={(event) => {
-                setVideoFailed(false);
-                if (activeHeroVideo === "product") attemptAutoplay(event.currentTarget);
-              }}
-              onLoadedData={() => {
-                const vid = heroRef.current;
-                if (vid && activeHeroVideo === "product") {
-                  vid.volume = volume;
-                  vid.muted = muted;
-                  attemptAutoplay(vid);
-                }
-              }}
-              className="w-full h-auto block transition-opacity duration-700"
-              style={{
-                display: videoFailed ? "none" : "block",
-                opacity: activeHeroVideo === "product" ? 1 : 0,
-                position: activeHeroVideo === "product" ? "relative" : "absolute",
-                inset: 0,
-                zIndex: activeHeroVideo === "product" ? 2 : 1,
-              }}
-            >
-              <source src={heroVideo} type="video/mp4" />
-              <source src={heroVideoWebm} type="video/webm" />
-            </video>
-
-            {showSoundPrompt && (
-              <button
-                onClick={activateSound}
-                className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-3 transition-opacity duration-500"
-                style={{ background: "hsl(0 0% 0% / 0.4)" }}
-                aria-label="Activar sonido del video"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl ring-4 ring-primary/30 animate-pulse">
-                  <Volume2 className="h-7 w-7" />
-                </div>
-                <span className="rounded-full bg-background/90 px-4 py-1.5 text-sm font-semibold text-foreground shadow-md backdrop-blur">
-                  Toca para activar sonido
-                </span>
-              </button>
-            )}
-
-            {!showSoundPrompt && (
-              <div
-                className="absolute bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-background/85 pl-1.5 pr-3 py-1.5 backdrop-blur border border-border shadow-sm"
-                role="group"
-                aria-label="Controles de sonido"
-              >
-                <button
-                  onClick={toggleMute}
-                  className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-muted transition-colors"
-                  aria-label={muted ? "Activar sonido" : "Silenciar"}
-                  aria-pressed={!muted}
-                >
-                  {muted ? (
-                    <VolumeX className="h-4 w-4 text-foreground" />
-                  ) : (
-                    <Volume2 className="h-4 w-4 text-primary" />
-                  )}
-                </button>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={muted ? 0 : volume}
-                  onChange={handleVolumeChange}
-                  aria-label="Volumen"
-                  className="h-1 w-20 sm:w-24 cursor-pointer accent-primary"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Client screens showcase (TV mockup) */}
-      <ClientScreensShowcase />
-
-
-      <section className="px-4 py-16 md:px-6 md:py-20" aria-labelledby="video-explicativo-title">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-8 max-w-2xl">
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">Visualia en acción</p>
-            <h2 id="video-explicativo-title" className="font-display text-3xl font-bold text-foreground md:text-4xl">
-              Convierte tus pantallas en vendedores
-            </h2>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl border border-border shadow-lg">
-            <LazyVideo
-              ref={benefitsVideoRef}
-              autoPlay
               loop
-              muted
               playsInline
+              // @ts-ignore atributo de iOS antiguo
+              webkit-playsinline="true"
               preload="metadata"
+              poster={HERO_SCREEN.poster}
               width={1280}
               height={720}
-              aria-label="Explicación de Visualia presentada por su creador"
-              onCanPlay={(event) => attemptAutoplay(event.currentTarget)}
-              className="block h-auto w-full"
-              sources={[
-                { src: benefitsVideo, type: "video/mp4" },
-                { src: benefitsPresenterWebm.url, type: "video/webm" },
-              ]}
-            />
-
-            <button
-              type="button"
-              onClick={() => {
-                const v = benefitsVideoRef.current;
-                if (!v) return;
-                v.muted = !v.muted;
-                if (!v.muted) attemptAutoplay(v);
-                setBenefitsMuted(v.muted);
-              }}
-              aria-label={benefitsMuted ? "Activar sonido" : "Silenciar"}
-              className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label={`Pantalla de menú digital de ${HERO_SCREEN.client}`}
+              onLoadedData={(event) => attemptAutoplay(event.currentTarget)}
+              className="absolute inset-0 h-full w-full object-cover"
             >
-              {benefitsMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              {benefitsMuted ? "Activar sonido" : "Silenciar"}
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. THREE BENEFITS — Bento grid glass cards */}
-      <section id="beneficios" className="px-4 py-16 md:px-6 md:py-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 max-w-2xl">
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
-              Por qué Visualia
-            </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Menos trabajo. Más ventas.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {benefits.map((b, i) => {
-              const Icon = b.icon;
-              return (
-                <div
-                  key={b.title}
-                  className="bento-card reveal-on-scroll p-6"
-                  style={{ transitionDelay: `${i * 120}ms` }}
-                >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(82,39,255,0.15)] text-[#B19EEF]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-display text-xl font-semibold text-white">
-                    {b.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/60">{b.desc}</p>
-                </div>
-              );
-            })}
+              <source src={HERO_SCREEN.src} type="video/mp4" />
+            </video>
+            <div className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md sm:right-4 sm:top-4">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white sm:text-xs">
+                Pantallas de clientes
+              </span>
+            </div>
+            <div className="absolute bottom-3 left-3 max-w-[70%] rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md sm:bottom-4 sm:left-4">
+              <span className="block truncate text-xs font-medium text-white sm:text-sm">
+                {HERO_SCREEN.client}
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. HOW IT WORKS — connected glass cards */}
-      <section id="como-funciona" className="px-4 py-16 md:px-6 md:py-24">
+      {/* 2. CLIENTES */}
+      <ClientScreensShowcase />
+
+      {/* 3. CÓMO FUNCIONA — los tres pasos, una sola vez */}
+      <section id="como-funciona" className="scroll-mt-20 px-4 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-10 max-w-2xl">
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
+          <div className="mb-8 max-w-2xl">
+            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary-soft">
               Cómo funciona
             </p>
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
@@ -567,135 +212,68 @@ const Landing = () => {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-4 md:flex-row md:items-stretch md:gap-6">
-            {steps.map((s, i) => (
-              <div key={s.num} className="flex flex-1 items-stretch gap-4 md:flex-col">
-                <div
-                  className="bento-card reveal-on-scroll h-full w-full flex-1 p-6"
+          <div className="grid items-start gap-8 md:grid-cols-2">
+            <ol className="m-0 flex list-none flex-col gap-4 p-0">
+              {steps.map((s, i) => (
+                <li
+                  key={s.num}
+                  className="bento-card reveal-on-scroll flex gap-5 p-6"
                   style={{ transitionDelay: `${i * 120}ms` }}
                 >
-                  <div className="font-display text-5xl font-bold leading-none tracking-tight md:text-6xl bg-gradient-to-r from-[#5227FF] to-[#B19EEF] bg-clip-text text-transparent">
+                  <span className="font-display bg-gradient-to-r from-[#5227FF] to-[#B19EEF] bg-clip-text text-4xl font-bold leading-none tracking-tight text-transparent">
                     {s.num}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-white">{s.title}</h3>
+                    <p className="mt-1 text-sm text-white/75">{s.desc}</p>
                   </div>
-                  <h3 className="font-display mt-5 text-lg font-semibold text-white">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/60">{s.desc}</p>
-                </div>
-                {i < steps.length - 1 && (
-                  <>
-                    <div className="hidden md:flex items-center justify-center text-white/20">
-                      <ArrowRight className="h-6 w-6" />
-                    </div>
-                    <div className="flex md:hidden items-center justify-center py-1 text-white/20">
-                      <ArrowRight className="h-5 w-5 rotate-90" />
-                    </div>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* Presenter message from Albert */}
-      <section className="px-4 py-16 md:px-6 md:py-20" aria-labelledby="mensaje-presentador-title">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
-          <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">Un mensaje del equipo</p>
-            <h2 id="mensaje-presentador-title" className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Hecho por gente que entiende tu negocio
-            </h2>
-            <p className="mt-4 max-w-md text-base text-muted-foreground">
-              Diseñamos Visualia junto a restaurantes reales para que vendas más sin complicarte con tecnología.
-            </p>
-          </div>
-          <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-2xl border border-border shadow-lg">
-            <LazyVideo
-              ref={presenter2Ref}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              width={480}
-              height={854}
-              aria-label="Mensaje del creador de Visualia"
-              onCanPlay={(event) => attemptAutoplay(event.currentTarget)}
-              className="block h-auto w-full"
-              sources={[
-                { src: albertPresenter2Mp4, type: "video/mp4" },
-                { src: albertPresenter2Webm, type: "video/webm" },
-              ]}
-            />
-
-            <button
-              type="button"
-              onClick={() => {
-                const v = presenter2Ref.current;
-                if (!v) return;
-                v.muted = !v.muted;
-                if (!v.muted) attemptAutoplay(v);
-                setPresenter2Muted(v.muted);
-              }}
-              aria-label={presenter2Muted ? "Activar sonido" : "Silenciar"}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {presenter2Muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              {presenter2Muted ? "Activar sonido" : "Silenciar"}
-            </button>
+                </li>
+              ))}
+            </ol>
+            <SequenceVideo clips={SEQUENCE} placeholder="Video del dispositivo" />
           </div>
         </div>
       </section>
 
-
-      {/* 4.5 ¿SIRVE MI TELEVISOR? */}
+      {/* 4. COMPATIBILIDAD */}
       <CompatibilitySection />
 
-      {/* 5. PRICING */}
-
+      {/* 5. PRECIOS */}
       <PricingSection />
 
-
-      {/* Testimonials (real only — see src/components/landing/Testimonials.tsx) */}
-      <Testimonials />
-
-
-      {/* 6. FAQ */}
+      {/* 6. PREGUNTAS FRECUENTES + CONTACTO */}
       <Faq />
 
-      {/* 7. FINAL CTA */}
-      <section className="px-4 py-20 md:px-6 md:py-28">
+      <section className="px-4 pb-16 md:px-6 md:pb-20" aria-labelledby="contacto-title">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            {HEADLINE.split(",")[0]},{" "}
-            <span className="text-gradient-primary">sin esfuerzo</span>
+          <h2 id="contacto-title" className="font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            ¿Te quedó alguna duda?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Crea tu cuenta y conecta tu primera pantalla en 10 minutos.
+          <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+            Escríbenos y te decimos con franqueza si Visualia es para ti. O crea tu cuenta y conecta
+            tu primera pantalla en 10 minutos.
           </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Button size="lg" className="px-8 text-base" asChild>
-              <Link to="/registro">
-                {PRIMARY_CTA_LABEL} <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 text-base"
-              onClick={() => setChatOpen(true)}
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <Link to="/registro" data-analytics="cta_final_registro" className={primaryCta}>
+              {PRIMARY_CTA_LABEL}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={SALES_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics="cta_final_whatsapp"
+              className={secondaryCta}
             >
-              Hablar con un experto
-            </Button>
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="px-4 py-12 md:px-6">
+      <footer id="contacto" className="scroll-mt-20 px-4 py-12 md:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 md:grid-cols-4">
             <div className="md:col-span-2">
@@ -728,7 +306,6 @@ const Landing = () => {
             <div>
               <h4 className="mb-3 font-display text-sm font-semibold text-foreground">Producto</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#beneficios" className="rounded-sm transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Beneficios</a></li>
                 <li><a href="#como-funciona" className="rounded-sm transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Cómo funciona</a></li>
                 <li><a href="#precios" className="rounded-sm transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Precios</a></li>
                 <li><a href="#faq" className="rounded-sm transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Preguntas frecuentes</a></li>
@@ -758,11 +335,8 @@ const Landing = () => {
       </footer>
       <div className="h-20" aria-hidden="true" />
 
-      
       <StickyCtaBar />
-      <DemoRequestDialog open={demoOpen} onOpenChange={setDemoOpen} />
       <ExpertChat open={chatOpen} onOpenChange={setChatOpen} />
-      <WorkflowDemoModal open={workflowOpen} onClose={() => setWorkflowOpen(false)} />
     </PremiumBackground>
   );
 };

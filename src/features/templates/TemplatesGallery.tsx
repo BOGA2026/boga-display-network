@@ -120,7 +120,7 @@ export default function TemplatesGallery() {
         <EmptyState
           icon={<LayoutTemplate />}
           title="Todavía no hay plantillas para este filtro"
-          description="Probá con otro tipo de negocio, otra pieza u otra orientación."
+          description="Prueba con otro tipo de negocio, otra pieza u otra orientación."
         />
       ) : (
         <div className="v-media-grid">

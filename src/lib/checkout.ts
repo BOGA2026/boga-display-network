@@ -12,12 +12,14 @@ export interface CheckoutParams {
   monthly?: number;
   /** Código de descuento real (oferta de salida). */
   code?: string;
+  /** Respuesta del selector "¿Necesitas el dispositivo?"; manda sobre la marca. */
+  needsDevice?: boolean;
 }
 
-export function checkoutHref({ plan, monthly, code }: CheckoutParams): string {
+export function checkoutHref({ plan, monthly, code, needsDevice: chosen }: CheckoutParams): string {
   const a = getAttribution();
   const params = new URLSearchParams({ plan });
-  const needsDevice = a.needs_device ?? true;
+  const needsDevice = chosen ?? a.needs_device ?? true;
   params.set("dispositivo", needsDevice ? "si" : "no");
   if (a.tv_brand) params.set("marca", a.tv_brand);
   if (a.utm_campaign) params.set("campana", a.utm_campaign);

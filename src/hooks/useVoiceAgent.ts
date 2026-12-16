@@ -320,7 +320,7 @@ export function useVoiceAgent(businessId: string | null) {
         if (data?.id) {
           const url = `/dashboard/editor?contentId=${data.id}&aspect=${encodeURIComponent(ratio)}`;
           setTimeout(() => window.open(url, "_blank"), 200);
-          return { ok: true, content: data, aspect_ratio: ratio, kind: args.kind, items_count: args.menu?.items?.length, editor_url: url, message: "Plantilla creada con el contenido. Abrí el editor." };
+          return { ok: true, content: data, aspect_ratio: ratio, kind: args.kind, items_count: args.menu?.items?.length, editor_url: url, message: "Plantilla creada con el contenido. Abre el editor." };
         }
         return { ok: true, content: data, aspect_ratio: ratio };
       }
@@ -483,7 +483,7 @@ export function useVoiceAgent(businessId: string | null) {
           if (data?.error) throw new Error(data.error);
           const text = (data?.text || "").trim();
           if (!text) {
-            toast.error("No se entendió, probá de nuevo");
+            toast.error("No se entendió, prueba de nuevo");
             setIsProcessing(false);
             return;
           }
