@@ -8,6 +8,7 @@ import {
   IVA_LEGEND,
   MAX_PRICE_PER_SCREEN,
   MONTHLY_TERMS,
+  PRIMARY_CTA_LABEL,
   annualVariant,
   firstYearTotals,
 } from "@/config/pricing";
@@ -43,7 +44,7 @@ export function PlanPriceCards({ onChange }: Props) {
   };
 
   const cardBase =
-    "v-focus-ring group relative flex cursor-pointer flex-col rounded-2xl border p-5 text-left transition-all duration-300";
+    "v-card v-card-interactive v-focus-ring group relative flex cursor-pointer flex-col rounded-2xl border p-5 text-left transition-all duration-300";
 
   const clickProps = (plan: PlanChoice) => ({
     role: "link" as const,
@@ -126,7 +127,7 @@ export function PlanPriceCards({ onChange }: Props) {
           </ul>
 
           <span className="mt-auto flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold text-foreground transition group-hover:bg-muted/40">
-            Elegir mensual
+            {PRIMARY_CTA_LABEL}
             <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
@@ -161,7 +162,7 @@ export function PlanPriceCards({ onChange }: Props) {
 
           <div className="mt-auto">
             <span className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground transition group-hover:shadow-[0_0_40px_hsl(var(--accent-glow)/0.55)]">
-              Elegir anual
+              {PRIMARY_CTA_LABEL}
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
           </div>
@@ -175,7 +176,7 @@ export function PlanPriceCards({ onChange }: Props) {
         en anual
       </p>
 
-      <ExitOfferModal sectionId="planes" />
+      <ExitOfferModal sectionId="planes" needsDevice={needsDevice} />
     </div>
   );
 }

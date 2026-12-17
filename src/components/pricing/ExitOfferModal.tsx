@@ -27,6 +27,8 @@ import {
 interface Props {
   /** Sección de precios que se vigila para el disparador móvil. */
   sectionId?: string;
+  /** Respuesta del selector de precios, si la sección lo incluye. */
+  needsDevice?: boolean;
 }
 
 /**
@@ -37,7 +39,7 @@ interface Props {
  * Una sola oportunidad: marca local para responder sin viaje de red y
  * registro único por visitante en la base, que es el que manda.
  */
-export function ExitOfferModal({ sectionId = "precios" }: Props) {
+export function ExitOfferModal({ sectionId = "precios", needsDevice: chosen }: Props) {
   const { session } = useAuthContext();
   const [offer, setOffer] = useState<ExitOffer | null>(null);
   const [open, setOpen] = useState(false);
@@ -45,7 +47,7 @@ export function ExitOfferModal({ sectionId = "precios" }: Props) {
   const [left, setLeft] = useState(0);
   const claiming = useRef(false);
 
-  const needsDevice = getAttribution().needs_device ?? true;
+  const needsDevice = chosen ?? getAttribution().needs_device ?? true;
   const annual = useMemo(
     () => annualVariantFor(MAX_PRICE_PER_SCREEN, needsDevice),
     [needsDevice],
@@ -242,6 +244,7 @@ export function ExitOfferModal({ sectionId = "precios" }: Props) {
             plan: "anual",
             monthly: MAX_PRICE_PER_SCREEN,
             code: offer.code,
+            needsDevice,
           })}
           onClick={() => {
             void markExitOffer("accepted");

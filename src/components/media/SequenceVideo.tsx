@@ -191,7 +191,7 @@ export default function SequenceVideo({
                 muted
                 playsInline
                 preload="none"
-                poster={layer === "a" ? poster : undefined}
+                poster={poster}
                 controls={false}
                 disablePictureInPicture
                 aria-hidden={front !== layer}
@@ -203,7 +203,7 @@ export default function SequenceVideo({
                     ? (e) => handleTime(e.currentTarget)
                     : undefined
                 }
-                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+                className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300"
                 style={{ opacity: front === layer ? 1 : 0 }}
               />
             ))}

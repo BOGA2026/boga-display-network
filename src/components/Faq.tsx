@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { ChevronDown } from "lucide-react";
 
 export const FAQ_ITEMS = [
   {
     q: "¿Sirve con el televisor que ya tengo?",
-    a: "Sí, si tu televisor es Smart TV con Android TV o Google TV. Si no lo es, conectas un TV Box Android (un aparato pequeño de aproximadamente $150.000 COP, pago único) y listo. También funciona con Amazon Fire TV Stick.",
+    a: "Sí, si tu televisor es Smart TV con Android TV o Google TV. Si no lo es, conectas un TV Box Android (un aparato pequeño para la entrada HDMI) y listo. También funciona con Amazon Fire TV Stick.",
   },
   {
     q: "No sé nada de tecnología, ¿quién me lo instala?",
@@ -32,7 +33,7 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export function Faq() {
+export function Faq({ children }: { children?: ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -83,6 +84,7 @@ export function Faq() {
             ))}
           </div>
         </div>
+        {children}
       </section>
     </>
   );

@@ -44,7 +44,7 @@ export default function Checkout() {
       if (!alive) return;
       setChecking(false);
       const ok =
-        offer?.active && offer.code.toUpperCase() === code.trim().toUpperCase();
+        plan === "anual" && offer?.redeemable && offer.code.toUpperCase() === code.trim().toUpperCase();
       if (!ok || !offer) return;
       setPercent(offer.percent);
       const tick = () => {
@@ -62,7 +62,7 @@ export default function Checkout() {
       alive = false;
       if (timer) window.clearInterval(timer);
     };
-  }, [code]);
+  }, [code, plan]);
 
   const annual = annualVariantFor(monthly, needsDevice);
   const base = plan === "anual" ? annual.price : monthly;

@@ -25,6 +25,8 @@ export interface ExitOffer {
   /** Desfase entre el reloj del navegador y el del servidor, en ms. */
   skewMs: number;
   active: boolean;
+  /** Canjeable según el servidor: no vencido, no descartado y no usado antes. */
+  redeemable: boolean;
 }
 
 /** Identificador anónimo del visitante. No es un dato personal. */
@@ -48,6 +50,8 @@ type Payload = {
   expires_at: string;
   server_now: string;
   active: boolean;
+  /** Canjeable según el servidor: no vencido, no descartado y no usado antes. */
+  redeemable: boolean;
 } | null;
 
 function shape(payload: Payload): ExitOffer | null {
@@ -60,6 +64,8 @@ function shape(payload: Payload): ExitOffer | null {
     expiresAt: new Date(payload.expires_at).getTime(),
     skewMs: Date.now() - serverNow,
     active: payload.active,
+    // Nunca se infiere por el navegador: solo el servidor autoriza el canje.
+    redeemable: payload.redeemable === true,
   };
 }
 
@@ -99,7 +105,7 @@ export async function markExitOffer(status: "accepted" | "dismissed") {
 export async function validateExitOffer(code: string | null | undefined) {
   if (!code) return 0;
   const offer = await getExitOffer();
-  if (!offer || !offer.active) return 0;
+  if (!offer || !offer.redeemable) return 0;
   if (offer.code.toUpperCase() !== code.trim().toUpperCase()) return 0;
   return offer.percent;
 }

@@ -79,6 +79,7 @@ const Landing = () => (isFireTvBrowser() ? <Navigate to="/tv" replace /> : <Land
 const LandingPage = () => {
   const [chatOpen, setChatOpen] = useState(false);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [heroFrameReady, setHeroFrameReady] = useState(false);
 
   // Warm up likely-next public route chunks during idle time.
   useEffect(() => {
@@ -179,10 +180,25 @@ const LandingPage = () => {
               height={720}
               aria-label={`Pantalla de menú digital de ${HERO_SCREEN.client}`}
               onLoadedData={(event) => attemptAutoplay(event.currentTarget)}
+              // Los clips empiezan con un fade desde negro. Mientras llega el
+              // primer cuadro visible, mantenemos la portada, no un marco vacío.
+              onTimeUpdate={(event) => {
+                if (!heroFrameReady && event.currentTarget.currentTime >= 0.6) setHeroFrameReady(true);
+              }}
               className="absolute inset-0 h-full w-full object-cover"
             >
               <source src={HERO_SCREEN.src} type="video/mp4" />
             </video>
+            {!heroFrameReady && (
+              <img
+                src={HERO_SCREEN.poster}
+                alt="Menú digital de El Carnal"
+                width={1280}
+                height={720}
+                {...{ fetchpriority: "high" }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
             <div className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md sm:right-4 sm:top-4">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white sm:text-xs">
                 Pantallas de clientes
@@ -217,7 +233,7 @@ const LandingPage = () => {
               {steps.map((s, i) => (
                 <li
                   key={s.num}
-                  className="bento-card reveal-on-scroll flex gap-5 p-6"
+                  className="v-card reveal-on-scroll flex gap-5 p-6"
                   style={{ transitionDelay: `${i * 120}ms` }}
                 >
                   <span className="font-display bg-gradient-to-r from-[#5227FF] to-[#B19EEF] bg-clip-text text-4xl font-bold leading-none tracking-tight text-transparent">
@@ -242,9 +258,8 @@ const LandingPage = () => {
       <PricingSection />
 
       {/* 6. PREGUNTAS FRECUENTES + CONTACTO */}
-      <Faq />
-
-      <section className="px-4 pb-16 md:px-6 md:pb-20" aria-labelledby="contacto-title">
+      <Faq>
+      <div className="mt-14" aria-labelledby="contacto-title">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="contacto-title" className="font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
             ¿Te quedó alguna duda?
@@ -270,7 +285,8 @@ const LandingPage = () => {
             </a>
           </div>
         </div>
-      </section>
+      </div>
+      </Faq>
 
       {/* Footer */}
       <footer id="contacto" className="scroll-mt-20 px-4 py-12 md:px-6">

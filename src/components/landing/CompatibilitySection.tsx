@@ -77,7 +77,7 @@ export default function CompatibilitySection() {
           <p className="mt-3 text-muted-foreground">Depende de la marca. Elige la tuya y te decimos.</p>
         </div>
 
-        <div className="bento-card p-5 md:p-7">
+        <div className="v-card p-5 md:p-7">
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
             {landingBrands.map((b) => {
               const active = brand === b.id;

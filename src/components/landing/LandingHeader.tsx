@@ -394,6 +394,8 @@ const LandingHeader = () => {
 
       {/* Mobile fullscreen panel */}
       <div
+        role="navigation"
+        aria-label="Menú móvil"
         className={cn(
           "lg:hidden fixed inset-0 top-[60px] z-40",
           mobileOpen ? "mobile-panel-in pointer-events-auto" : "mobile-panel-out pointer-events-none"

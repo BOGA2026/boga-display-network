@@ -780,6 +780,7 @@ export type Database = {
           expires_at: string
           id: string
           percent: number
+          redeemed_at: string | null
           resolved_at: string | null
           status: string
           visitor_id: string
@@ -792,6 +793,7 @@ export type Database = {
           expires_at: string
           id?: string
           percent: number
+          redeemed_at?: string | null
           resolved_at?: string | null
           status?: string
           visitor_id: string
@@ -802,6 +804,7 @@ export type Database = {
           expires_at?: string
           id?: string
           percent?: number
+          redeemed_at?: string | null
           resolved_at?: string | null
           status?: string
           visitor_id?: string
@@ -2769,6 +2772,10 @@ export type Database = {
             Database["public"]["Tables"]["exit_offers"]["ComputedFields"]
           >
         }
+        Returns: Json
+      }
+      exit_offer_redeem: {
+        Args: { p_code: string; p_visitor_id: string }
         Returns: Json
       }
       get_content_page: { Args: Record<PropertyKey, never>; Returns: Json }

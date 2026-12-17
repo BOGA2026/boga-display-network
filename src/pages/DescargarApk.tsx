@@ -82,7 +82,7 @@ export default function DescargarApk() {
             Instala Visualia en tu TV
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Convertí cualquier televisor moderno en un menú digital profesional
+            Convierte cualquier televisor moderno en un menú digital profesional
             para tu negocio. Sin computador, sin cables extra, en menos de 5
             minutos.
           </p>

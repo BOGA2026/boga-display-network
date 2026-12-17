@@ -50,8 +50,8 @@ export default defineConfig(({ mode }) => ({
         brotliSize: true,
         template: "treemap",
       }),
-    // Sube los sourcemaps ocultos a Sentry y los borra del dist, así los stack
-    // traces quedan legibles sin publicar el código.
+    // Sentry se conserva para el seguimiento de releases. No genera ni publica
+    // sourcemaps: build.sourcemap es false.
     mode !== "development" &&
       Boolean(
         process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT,
